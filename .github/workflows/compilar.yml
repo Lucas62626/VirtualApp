@@ -12,8 +12,10 @@ jobs:
       - name: Baixar código-fonte
         uses: actions/checkout@v4
 
-      - name: Configurar Android SDK e NDK (com Java 17 padrão)
+      - name: Configurar Android SDK e NDK
         uses: android-actions/setup-android@v3
+        env:
+          SKIP_JDK_VERSION_CHECK: 1
         with:
           packages: 'build-tools;26.0.2 platforms;android-26 ndk;21.4.7075529'
 
