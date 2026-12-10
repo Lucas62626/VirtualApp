@@ -18,10 +18,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Configurar Android SDK e NDK
+      - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'build-tools;26.0.2 platforms;android-26 ndk;21.4.7075529'
+          packages: 'build-tools;26.0.2 platforms;android-26'
+
+      - name: Baixar NDK r16b original (Compatível com VirtualApp)
+        run: |
+          wget -q https://google.com
+          unzip -q android-ndk-r16b-linux-x86_64.zip -d /usr/local/lib/android/sdk/ndk/
+          rm android-ndk-r16b-linux-x86_64.zip
 
       - name: Trocar para Java 8 (Exigido pelo Gradle do VirtualApp)
         uses: actions/setup-java@v4
@@ -32,10 +38,12 @@ jobs:
       - name: Configurar caminho do SDK e NDK no projeto
         run: |
           echo "sdk.dir=$ANDROID_HOME" > VirtualApp/local.properties
-          echo "ndk.dir=$ANDROID_HOME/ndk/21.4.7075529" >> VirtualApp/local.properties
+          echo "ndk.dir=/usr/local/lib/android/sdk/ndk/android-ndk-r16b" >> VirtualApp/local.properties
 
       - name: Compilar o APK Debug
         working-directory: VirtualApp
+        env:
+          ANDROID_NDK_HOME: /usr/local/lib/android/sdk/ndk/android-ndk-r16b
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug
