@@ -58,6 +58,7 @@ jobs:
               }
               public static class Builder {
                   public Builder withLogEnabled(boolean b) { return this; }
+                  public Builder withListener(Runnable r) { return this; }
                   public void build(Context c, String k) {}
               }
           }
