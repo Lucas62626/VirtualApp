@@ -32,7 +32,7 @@ jobs:
           java-version: '8'
           distribution: 'temurin'
 
-      - name: Configurar SDK, NDK e limpar dependências problemáticas
+      - name: Configurar SDK, NDK e criar stubs do Flurry
         run: |
           sudo rm -f $JAVA_HOME/jre/lib/jfr.jar
           echo "sdk.dir=$ANDROID_HOME" > VirtualApp/local.properties
@@ -41,6 +41,27 @@ jobs:
           find VirtualApp -name "build.gradle" -exec sed -i 's/switchbutton:library:1.4.6/switchbutton:library:2.1.0/g' {} +
           find VirtualApp -name "build.gradle" -exec sed -i '/flurry.android:analytics/d' {} +
           find VirtualApp -name "build.gradle" -exec sed -i 's/once:1.0.3/once:1.3.0/g' {} +
+          mkdir -p VirtualApp/app/src/main/java/com/flurry/android
+          cat << 'EOF' > VirtualApp/app/src/main/java/com/flurry/android/FlurryEventRecordStatus.java
+          package com.flurry.android;
+          public enum FlurryEventRecordStatus { kFlurryEventRecorded }
+          EOF
+          cat << 'EOF' > VirtualApp/app/src/main/java/com/flurry/android/FlurryAgent.java
+          package com.flurry.android;
+          import android.content.Context;
+          import java.util.Map;
+          public class FlurryAgent {
+              public static void onStartSession(Context c) {}
+              public static void onEndSession(Context c) {}
+              public static FlurryEventRecordStatus logEvent(String e, Map<String, String> p) {
+                  return FlurryEventRecordStatus.kFlurryEventRecorded;
+              }
+              public static class Builder {
+                  public Builder withLogEnabled(boolean b) { return this; }
+                  public void build(Context c, String k) {}
+              }
+          }
+          EOF
 
       - name: Compilar o APK Debug
         working-directory: VirtualApp
