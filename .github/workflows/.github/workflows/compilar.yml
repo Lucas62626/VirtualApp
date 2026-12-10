@@ -1,0 +1,42 @@
+name: Compilar VirtualApp APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Baixar código-fonte
+        uses: actions/checkout@v4
+
+      - name: Configurar Android SDK e NDK (com Java 17 padrão)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'build-tools;26.0.2 platforms;android-26 ndk;21.4.7075529'
+
+      - name: Configurar Java 8 para o Gradle antigo
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      - name: Configurar caminho do SDK e NDK no projeto
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > VirtualApp/local.properties
+          echo "ndk.dir=$ANDROID_HOME/ndk/21.4.7075529" >> VirtualApp/local.properties
+
+      - name: Compilar o APK Debug
+        working-directory: VirtualApp
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Salvar o APK gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: VirtualApp-APK
+          path: VirtualApp/app/build/outputs/apk/**/*.apk
+          
