@@ -29,11 +29,12 @@ jobs:
           java-version: '8'
           distribution: 'temurin'
 
-      - name: Configurar SDK, NDK e atualizar repositórios antigos (JCenter)
+      - name: Configurar SDK, NDK e corrigir dependências antigas
         run: |
           echo "sdk.dir=$ANDROID_HOME" > VirtualApp/local.properties
           echo "ndk.dir=$ANDROID_HOME/ndk/16.1.4479499" >> VirtualApp/local.properties
           find VirtualApp -name "build.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
+          find VirtualApp -name "build.gradle" -exec sed -i 's/switchbutton:library:1.4.6/switchbutton:library:2.1.0/g' {} +
 
       - name: Compilar o APK Debug
         working-directory: VirtualApp
