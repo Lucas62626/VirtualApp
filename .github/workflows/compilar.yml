@@ -12,14 +12,18 @@ jobs:
       - name: Baixar código-fonte
         uses: actions/checkout@v4
 
+      - name: Instalar Java 17 (Exigido pelo instalador do SDK)
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
       - name: Configurar Android SDK e NDK
         uses: android-actions/setup-android@v3
-        env:
-          SKIP_JDK_VERSION_CHECK: 1
         with:
           packages: 'build-tools;26.0.2 platforms;android-26 ndk;21.4.7075529'
 
-      - name: Configurar Java 8 para o Gradle antigo
+      - name: Trocar para Java 8 (Exigido pelo Gradle do VirtualApp)
         uses: actions/setup-java@v4
         with:
           java-version: '8'
