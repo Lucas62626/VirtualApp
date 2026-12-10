@@ -29,10 +29,11 @@ jobs:
           java-version: '8'
           distribution: 'temurin'
 
-      - name: Configurar caminho do SDK e NDK no projeto
+      - name: Configurar SDK, NDK e atualizar repositórios antigos (JCenter)
         run: |
           echo "sdk.dir=$ANDROID_HOME" > VirtualApp/local.properties
           echo "ndk.dir=$ANDROID_HOME/ndk/16.1.4479499" >> VirtualApp/local.properties
+          find VirtualApp -name "build.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
 
       - name: Compilar o APK Debug
         working-directory: VirtualApp
