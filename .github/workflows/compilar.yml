@@ -36,6 +36,7 @@ jobs:
           find VirtualApp -name "build.gradle" -exec sed -i 's/jcenter()/mavenCentral()/g' {} +
           find VirtualApp -name "build.gradle" -exec sed -i 's/switchbutton:library:1.4.6/switchbutton:library:2.1.0/g' {} +
           find VirtualApp -name "build.gradle" -exec sed -i 's/analytics:6.9.2/analytics:14.4.0/g' {} +
+          find VirtualApp -name "build.gradle" -exec sed -i 's/once:1.0.3/once:1.3.0/g' {} +
 
       - name: Compilar o APK Debug
         working-directory: VirtualApp
