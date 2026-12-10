@@ -12,6 +12,9 @@ jobs:
       - name: Baixar código-fonte
         uses: actions/checkout@v4
 
+      - name: Instalar libncurses5 (Exigido pelo NDK r16b)
+        run: sudo apt-get update && sudo apt-get install -y libncurses5
+
       - name: Instalar Java 17 (Exigido pelo instalador do SDK)
         uses: actions/setup-java@v4
         with:
